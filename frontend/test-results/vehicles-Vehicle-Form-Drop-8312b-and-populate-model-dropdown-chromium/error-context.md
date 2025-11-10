@@ -1,0 +1,202 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e7]:
+      - heading "Fleet Manager" [level=1] [ref=e9]
+      - generic [ref=e10]:
+        - link "Dashboard" [ref=e11] [cursor=pointer]:
+          - /url: /
+        - link "Vehicles" [ref=e12] [cursor=pointer]:
+          - /url: /vehicles
+        - link "Drivers" [ref=e13] [cursor=pointer]:
+          - /url: /drivers
+        - link "Bookings" [ref=e14] [cursor=pointer]:
+          - /url: /bookings
+        - link "Maintenance" [ref=e15] [cursor=pointer]:
+          - /url: /maintenance
+  - main [ref=e16]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - heading "Vehicles" [level=1] [ref=e19]
+        - button "Add Vehicle" [active] [ref=e20]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - textbox "Search by license plate, VIN, make, model, color, or year..." [ref=e24]
+          - img [ref=e25]
+        - button "Filters" [ref=e27]:
+          - img [ref=e28]
+          - generic [ref=e30]: Filters
+      - generic [ref=e33]:
+        - paragraph [ref=e34]: No vehicles found
+        - paragraph [ref=e35]: Try adjusting your search or filters
+      - generic [ref=e37]:
+        - generic [ref=e38]:
+          - heading "Add New Vehicle" [level=2] [ref=e39]
+          - button [ref=e40]:
+            - img [ref=e41]
+        - generic [ref=e43]:
+          - generic [ref=e44]:
+            - generic [ref=e45]:
+              - generic [ref=e46]: License Plate *
+              - textbox "ABC-123" [ref=e47]
+            - generic [ref=e48]:
+              - generic [ref=e49]: VIN *
+              - textbox "1HGBH41JXMN109186" [ref=e50]
+            - generic [ref=e51]:
+              - generic [ref=e52]: Make *
+              - combobox [ref=e53]:
+                - option "Select a manufacturer" [selected]
+            - generic [ref=e54]:
+              - generic [ref=e55]: Model *
+              - combobox [disabled] [ref=e56]:
+                - option "Select a make first" [selected]
+            - generic [ref=e57]:
+              - generic [ref=e58]: Year *
+              - combobox [ref=e59]:
+                - option "2026"
+                - option "2025" [selected]
+                - option "2024"
+                - option "2023"
+                - option "2022"
+                - option "2021"
+                - option "2020"
+                - option "2019"
+                - option "2018"
+                - option "2017"
+                - option "2016"
+                - option "2015"
+                - option "2014"
+                - option "2013"
+                - option "2012"
+                - option "2011"
+                - option "2010"
+                - option "2009"
+                - option "2008"
+                - option "2007"
+                - option "2006"
+                - option "2005"
+                - option "2004"
+                - option "2003"
+                - option "2002"
+                - option "2001"
+                - option "2000"
+                - option "1999"
+                - option "1998"
+                - option "1997"
+                - option "1996"
+                - option "1995"
+                - option "1994"
+                - option "1993"
+                - option "1992"
+                - option "1991"
+                - option "1990"
+                - option "1989"
+                - option "1988"
+                - option "1987"
+                - option "1986"
+                - option "1985"
+                - option "1984"
+                - option "1983"
+                - option "1982"
+                - option "1981"
+                - option "1980"
+                - option "1979"
+                - option "1978"
+                - option "1977"
+                - option "1976"
+                - option "1975"
+                - option "1974"
+                - option "1973"
+                - option "1972"
+                - option "1971"
+                - option "1970"
+                - option "1969"
+                - option "1968"
+                - option "1967"
+                - option "1966"
+                - option "1965"
+                - option "1964"
+                - option "1963"
+                - option "1962"
+                - option "1961"
+                - option "1960"
+                - option "1959"
+                - option "1958"
+                - option "1957"
+                - option "1956"
+                - option "1955"
+                - option "1954"
+                - option "1953"
+                - option "1952"
+                - option "1951"
+                - option "1950"
+                - option "1949"
+                - option "1948"
+                - option "1947"
+                - option "1946"
+                - option "1945"
+                - option "1944"
+                - option "1943"
+                - option "1942"
+                - option "1941"
+                - option "1940"
+                - option "1939"
+                - option "1938"
+                - option "1937"
+                - option "1936"
+                - option "1935"
+                - option "1934"
+                - option "1933"
+                - option "1932"
+                - option "1931"
+                - option "1930"
+                - option "1929"
+                - option "1928"
+                - option "1927"
+                - option "1926"
+                - option "1925"
+                - option "1924"
+                - option "1923"
+                - option "1922"
+                - option "1921"
+                - option "1920"
+                - option "1919"
+                - option "1918"
+                - option "1917"
+                - option "1916"
+                - option "1915"
+                - option "1914"
+                - option "1913"
+                - option "1912"
+                - option "1911"
+                - option "1910"
+                - option "1909"
+                - option "1908"
+                - option "1907"
+                - option "1906"
+                - option "1905"
+                - option "1904"
+                - option "1903"
+                - option "1902"
+                - option "1901"
+                - option "1900"
+            - generic [ref=e60]:
+              - generic [ref=e61]: Color
+              - textbox "Silver" [ref=e62]
+            - generic [ref=e63]:
+              - generic [ref=e64]: Onboarding Date *
+              - textbox [ref=e65]: 2025-11-09
+            - generic [ref=e66]:
+              - generic [ref=e67]: Offboarding Date
+              - textbox [ref=e68]
+            - generic [ref=e69]:
+              - generic [ref=e70]: Status
+              - combobox [ref=e71]:
+                - option "Active" [selected]
+                - option "Inactive"
+          - generic [ref=e72]:
+            - button "Cancel" [ref=e73]
+            - button "Create Vehicle" [ref=e74]
+```

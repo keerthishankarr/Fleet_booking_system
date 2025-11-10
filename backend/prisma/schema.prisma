@@ -1,0 +1,121 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum VehicleStatus {
+  active
+  inactive
+}
+
+enum DriverStatus {
+  active
+  inactive
+}
+
+enum MaintenancePriority {
+  regular
+  emergency
+}
+
+enum MaintenanceStatus {
+  scheduled
+  in_progress
+  completed
+  cancelled
+}
+
+enum BookingStatus {
+  scheduled
+  active
+  completed
+  attention_required
+  cancelled
+}
+
+model Vehicle {
+  id              String         @id @default(uuid())
+  licensePlate    String         @unique @map("license_plate") @db.VarChar(20)
+  vin             String         @unique @db.VarChar(17)
+  make            String         @db.VarChar(50)
+  model           String         @db.VarChar(50)
+  year            Int
+  color           String?        @db.VarChar(30)
+  onboardingDate  DateTime       @map("onboarding_date") @db.Date
+  offboardingDate DateTime?      @map("offboarding_date") @db.Date
+  status          VehicleStatus  @default(active)
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  maintenances    Maintenance[]
+  bookings        Booking[]
+
+  @@index([status])
+  @@map("vehicle")
+}
+
+model Driver {
+  id           String       @id @default(uuid())
+  firstName    String       @map("first_name") @db.VarChar(50)
+  lastName     String       @map("last_name") @db.VarChar(50)
+  email        String       @unique @db.VarChar(100)
+  phone        String?      @db.VarChar(20)
+  addressLine1 String?      @map("address_line1") @db.VarChar(255)
+  city         String?      @db.VarChar(100)
+  state        String?      @db.VarChar(100)
+  country      String?      @default("United States") @db.VarChar(100)
+  zipCode      String?      @map("zip_code") @db.VarChar(20)
+  status       DriverStatus @default(active)
+  createdAt    DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  bookings     Booking[]
+
+  @@index([status])
+  @@map("driver")
+}
+
+model Maintenance {
+  id               String              @id @default(uuid())
+  vehicleId        String              @map("vehicle_id")
+  maintenanceType  String              @map("maintenance_type") @db.VarChar(50)
+  priority         MaintenancePriority @default(regular)
+  description      String?             @db.Text
+  startDatetime    DateTime?           @map("start_datetime") @db.Timestamptz(6)
+  endDatetime      DateTime?           @map("end_datetime") @db.Timestamptz(6)
+  status           MaintenanceStatus   @default(scheduled)
+  createdAt        DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt        DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  vehicle          Vehicle             @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+
+  @@index([vehicleId, startDatetime, endDatetime])
+  @@index([status])
+  @@index([priority])
+  @@map("maintenance")
+}
+
+model Booking {
+  id                 String        @id @default(uuid())
+  vehicleId          String        @map("vehicle_id")
+  driverId           String        @map("driver_id")
+  startDatetime      DateTime      @map("start_datetime") @db.Timestamptz(6)
+  endDatetime        DateTime      @map("end_datetime") @db.Timestamptz(6)
+  status             BookingStatus @default(scheduled)
+  cancellationReason String?       @map("cancellation_reason") @db.Text
+  createdAt          DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime      @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  vehicle            Vehicle       @relation(fields: [vehicleId], references: [id], onDelete: Restrict)
+  driver             Driver        @relation(fields: [driverId], references: [id], onDelete: Restrict)
+
+  @@index([vehicleId, startDatetime, endDatetime])
+  @@index([driverId, startDatetime, endDatetime])
+  @@index([status])
+  @@index([startDatetime, endDatetime])
+  @@map("booking")
+}
